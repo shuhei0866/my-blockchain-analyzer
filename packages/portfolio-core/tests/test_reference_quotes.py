@@ -9,13 +9,20 @@ class ReferenceQuotesTest(unittest.TestCase):
     def test_rate_exact_and_unknown_source_time(self):
         q=coincheck_rate_quote('BTCJPY',b'{"rate":"123.4567890123456789"}',at=AT)
         self.assertEqual(q['unit_price'],'123.4567890123456789');self.assertIsNone(q['source_updated_at']);self.assertEqual(q['kind'],'reference')
+    def test_nac_rate_uses_receipt_clock(self):
+        q=coincheck_rate_quote('NACJPY',b'{"rate":"1010.0025"}',at=AT)
+        self.assertEqual(q["source"],"coincheck_public_rate:NACJPY")
+        self.assertEqual(q["unit_price"],"1010.0025")
+        self.assertEqual(datetime.fromisoformat(q["observed_at"]),AT)
+        self.assertIsNone(q["source_updated_at"])
     def test_bad_rate_rejected(self):
         for raw in [b'{"rate":1.5}',b'{"rate":"NaN"}',b'{"rate":"0"}',b'{"rate":"2","rate":"2"}',b'{"rate":"2","secret":"echo"}']:
             with self.assertRaises(AnalysisError):coincheck_rate_quote('BTCJPY',raw,at=AT)
     def test_fixed_products_and_no_auth(self):
         with patch('blockchain_portfolio.quotes._reference_raw') as get:
             coincheck_rate_get('IOSTJPY');self.assertEqual(get.call_args.args[0],'https://coincheck.com/api/rate/iost_jpy')
-            with self.assertRaises(AnalysisError):coincheck_rate_get('NACJPY')
+            coincheck_rate_get('NACJPY');self.assertEqual(get.call_args.args[0],'https://coincheck.com/api/rate/nac_jpy')
+            with self.assertRaises(AnalysisError):coincheck_rate_get('NACUSD')
             ecb_rates_get();self.assertTrue(get.call_args.args[0].endswith('/eurofxref-hist-90d.xml'))
     def test_ecb_cross_rate_is_decimal(self):
         rows=ecb_usdjpy_rates(XML);self.assertEqual(rows[0]['JPY_per_USD'],'152')
