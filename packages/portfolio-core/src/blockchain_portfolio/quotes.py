@@ -212,7 +212,7 @@ def gmo_ticker_quote(product,raw,*,at):
     except Exception:
         raise AnalysisError("invalid GMO ticker") from None
 
-COINCHECK_PRODUCTS={"BTCJPY":"btc_jpy","XLMJPY":"xlm_jpy","IOSTJPY":"iost_jpy"}
+COINCHECK_PRODUCTS={"BTCJPY":"btc_jpy","XLMJPY":"xlm_jpy","IOSTJPY":"iost_jpy","NACJPY":"nac_jpy"}
 ECB_ROOT="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"
 
 def _reference_raw(url,limit):

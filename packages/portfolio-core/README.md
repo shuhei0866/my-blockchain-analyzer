@@ -35,3 +35,5 @@ python3 -m pip wheel --no-deps ./packages/portfolio-core -w /path/to/wheelhouse
 0.7.0 adds fixed unauthenticated GMO NAC/JPY ticker bytes and strict Decimal quote parsing. See https://api.coin.z.com/docs/ . Exact ticker/provider/receipt clocks and raw SHA256 are retained. `last_trade` is a different-venue reference, not executable proceeds. Consumer owns freshness and asset mapping. No account quantity or credentials are sent.
 
 0.8.0: fixed unauthenticated Coincheck public reference rates for BTC/XLM/IOST against JPY and ECB90-day EUR cross-rate XML. Exact raw bytes, hashes, Decimal and missing provider price clock retained. Sources: https://coincheck.com/ja/documents/exchange/api and https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html . FX publication/adoption and ownership policy remain consumer concerns.
+
+0.8.2 adds NAC/JPY to the [Coincheck public reference rate](https://coincheck.com/ja/documents/exchange/api). The rate uses the caller’s observation clock and preserves the unknown market update time.
